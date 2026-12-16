@@ -1,0 +1,92 @@
+// Schéma Prisma prêt pour PostgreSQL / Supabase
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Currency {
+  GNF
+  FCFA
+  EUR
+  USD
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  fullName     String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  shop         Shop?
+}
+
+model Shop {
+  id             String    @id @default(cuid())
+  slug           String    @unique
+  name           String
+  description    String    @default("")
+  category       String    @default("Mode & Vêtements")
+  city           String    @default("Conakry")
+  logoUrl        String?
+  bannerUrl      String?
+  whatsappNumber String
+  countryCode    String    @default("+224")
+  currency       Currency  @default(GNF)
+  paymentMethods String[]  @default(["Espèces", "Orange Money"])
+  isVerified     Boolean   @default(true)
+  isPublic       Boolean   @default(true)
+  ownerId        String    @unique
+  owner          User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  products       Product[]
+  orders         Order[]
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+model Product {
+  id          String      @id @default(cuid())
+  shopId      String
+  shop        Shop        @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  name        String
+  description String      @default("")
+  price       Float
+  category    String      @default("Général")
+  imageUrl    String
+  inStock     Boolean     @default(true)
+  orderItems  OrderItem[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([shopId])
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  shopId          String
+  shop            Shop        @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  customerName    String
+  deliveryAddress String
+  paymentMethod   String
+  note            String?
+  totalAmount     Float
+  currency        Currency
+  items           OrderItem[]
+  createdAt       DateTime    @default(now())
+
+  @@index([shopId])
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  quantity  Int
+  unitPrice Float
+}

@@ -1,0 +1,247 @@
+:root {
+  --eco-primary: #25d366;
+  --eco-primary-hover: #1ebc5a;
+  --eco-secondary: #128c7e;
+  --eco-secondary-dark: #075e54;
+  --eco-light: #f8f9fa;
+  --eco-soft-green: #e9fbf0;
+
+  /* Surcharge des variables CSS Bootstrap 5 */
+  --bs-primary: #25d366;
+  --bs-primary-rgb: 37, 211, 102;
+  --bs-secondary: #128c7e;
+  --bs-secondary-rgb: 18, 140, 126;
+  --bs-body-bg: #f8f9fa;
+  --bs-body-color: #1f2937;
+  --bs-link-color: #128c7e;
+  --bs-link-hover-color: #075e54;
+  --bs-focus-ring-color: rgba(37, 211, 102, 0.25);
+}
+
+html,
+body {
+  background-color: var(--eco-light);
+  color: #1f2937;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* Boutons WhatsApp / Primaires */
+.btn-primary,
+.btn-whatsapp {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: #25d366;
+  --bs-btn-border-color: #25d366;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #1ebc5a;
+  --bs-btn-hover-border-color: #1cb154;
+  --bs-btn-focus-shadow-rgb: 37, 211, 102;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #1aa950;
+  --bs-btn-active-border-color: #189e4b;
+  background-color: #25d366;
+  border-color: #25d366;
+  color: #ffffff;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-primary:hover,
+.btn-whatsapp:hover {
+  background-color: #1ebc5a;
+  border-color: #1cb154;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.28);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #128c7e;
+  --bs-btn-border-color: #25d366;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #25d366;
+  --bs-btn-hover-border-color: #25d366;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #128c7e;
+  --bs-btn-active-border-color: #128c7e;
+  font-weight: 600;
+}
+
+.btn-secondary {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: #128c7e;
+  --bs-btn-border-color: #128c7e;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #0f766a;
+  --bs-btn-hover-border-color: #0d6a5f;
+  background-color: #128c7e;
+  border-color: #128c7e;
+  color: #ffffff;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: #128c7e;
+  --bs-btn-border-color: #128c7e;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #128c7e;
+  --bs-btn-hover-border-color: #128c7e;
+}
+
+.bg-eco-primary {
+  background-color: #25d366 !important;
+}
+
+.bg-eco-secondary {
+  background-color: #128c7e !important;
+}
+
+.bg-eco-soft {
+  background-color: var(--eco-soft-green) !important;
+}
+
+.text-eco-primary {
+  color: #25d366 !important;
+}
+
+.text-eco-secondary {
+  color: #128c7e !important;
+}
+
+/* Focus & Switch Bootstrap personnalisés */
+.form-control:focus,
+.form-select:focus {
+  border-color: #25d366;
+  box-shadow: 0 0 0 0.25rem rgba(37, 211, 102, 0.2);
+}
+
+.form-check-input:checked {
+  background-color: #25d366;
+  border-color: #25d366;
+}
+
+.nav-pills .nav-link {
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.nav-pills .nav-link.active {
+  background-color: #128c7e;
+  color: #ffffff;
+}
+
+.nav-tabs .nav-link {
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.nav-tabs .nav-link.active {
+  color: #128c7e;
+  font-weight: 600;
+  border-bottom: 2px solid #25d366;
+}
+
+/* Cartes produits & effets */
+.eco-card {
+  border: 1px solid rgba(18, 140, 126, 0.1);
+  border-radius: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.eco-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(18, 140, 126, 0.09);
+}
+
+.product-img-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: #eef2f5;
+  border-top-left-radius: calc(1rem - 1px);
+  border-top-right-radius: calc(1rem - 1px);
+}
+
+.product-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.eco-card:hover .product-img-wrapper img {
+  transform: scale(1.04);
+}
+
+/* Maquette Smartphone Landing Page */
+.phone-mockup {
+  max-width: 340px;
+  margin: 0 auto;
+  border: 10px solid #111827;
+  border-radius: 2.5rem;
+  background: #f8f9fa;
+  box-shadow: 0 25px 50px -12px rgba(18, 140, 126, 0.28);
+  overflow: hidden;
+}
+
+.phone-notch {
+  width: 120px;
+  height: 22px;
+  background: #111827;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  margin: 0 auto;
+}
+
+/* Bannière vitrine vendeur */
+.shop-banner {
+  background: linear-gradient(135deg, #075e54 0%, #128c7e 55%, #25d366 100%);
+  min-height: 150px;
+}
+
+/* Barre flottante panier sur mobile & desktop */
+.floating-cart-bar {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1030;
+  width: calc(100% - 24px);
+  max-width: 520px;
+}
+
+.floating-cart-btn {
+  background: linear-gradient(135deg, #128c7e 0%, #25d366 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(18, 140, 126, 0.38);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.floating-cart-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(18, 140, 126, 0.45);
+  color: #ffffff;
+}
+
+/* Scrollbar horizontale propre pour filtres catégories sur mobile */
+.category-scroll {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+}
+
+.category-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Dashboard sidebar */
+.dashboard-sidebar {
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  min-height: calc(100vh - 66px);
+}
